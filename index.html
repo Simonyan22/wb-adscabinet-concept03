@@ -755,7 +755,7 @@
     }
     </style>
     <script>/* стиль по умолчанию — «1»; выбор пользователя в этой вкладке сохраняется */try{if(!sessionStorage.getItem("bg-version"))sessionStorage.setItem("bg-version","1")}catch(e){}</script>
-    <script type="module" crossorigin src="./assets/index-CB34_Bcc.js?v=20261212o1"></script>
+    <script type="module" crossorigin src="./assets/index-CB34_Bcc.js?v=20261212p1"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CTCJeeMU.css?v=20261212f">
     <script>
     // Метрики кампании зависят от её ID: у каждой кампании свои числа
@@ -995,6 +995,10 @@ new MutationObserver(run).observe(document.documentElement,{childList:true,subtr
 <style>/* Кнопки «Все …» — в шапке блока справа от заголовка */
 .wb-allhide{display:none!important}
 .wbc-head > .wbc-all{margin-left:auto!important}
+/* Все текстовые кнопки-ссылки («Все …», «К кампаниям», «Связаться» и т. п.) — один вид */
+.wbc-all{background:transparent!important;color:#3b82f6!important;font-size:14px!important;line-height:16px!important;font-weight:500!important;letter-spacing:.3px;min-height:32px!important;padding:6px 8px 6px 10px!important;border-radius:10px!important;gap:2px!important;cursor:pointer;transition:background-color .15s}
+.wbc-all:hover{background:rgba(59,130,246,.08)!important}
+.wbc-all svg{margin-left:0!important;flex:none}
 section[aria-labelledby] > div.wb-allhd{position:relative}
 .wb-allbtn{position:absolute;top:50%;transform:translateY(-50%);right:12px;white-space:nowrap}
 .wb-allhd > .wbx-ask{top:50%!important;transform:translateY(-50%)}
@@ -1002,8 +1006,8 @@ section[aria-labelledby] > div.wb-allhd{position:relative}
 .wb-allbtn[aria-expanded="true"] svg{transform:rotate(180deg)}
 </style>
 <script>
-(()=>{const ARROW='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-CHEV='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+(()=>{const ARROW='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+CHEV='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const run=()=>{document.querySelectorAll('main section[aria-labelledby]').forEach(sec=>{const hd=sec.firstElementChild;if(!hd||!hd.querySelector('h1,h2,h3'))return;
   const orig=[...sec.querySelectorAll('button')].find(b=>!hd.contains(b)&&!b.closest('.wb-allbtn')&&/^Все\s/.test(b.textContent.trim()));
   let p=hd.querySelector(':scope > .wb-allbtn');
