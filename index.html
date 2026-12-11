@@ -1,6 +1,28 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <title>Концепт кабинета 4 (копия)</title>
+    <script>
+    /* Статистика: вместо содержимого — заглушка «Новая горизонтальная статистика» */
+    (function(){
+      var IC='<div class="wb-stub-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6h12M4 12h16M4 18h8"/></svg></div>';
+      var STUBS={
+        stats:{re:/^#\/stats(\/|\?|$)/,h:'Новая горизонтальная статистика',p:'Здесь будет новый раздел статистики. Сейчас он в разработке.'},
+        finance:{re:/^#\/finance(\/|\?|$)/,h:'Новые горизонтальные финансы',p:'Здесь будет новый раздел финансов. Сейчас он в разработке.'}
+      };
+      function sync(){
+        var hs=location.hash||'',k=null;
+        for(var key in STUBS){if(STUBS[key].re.test(hs)){k=key;break;}}
+        document.documentElement.classList.toggle('wb-stats-stub',!!k);
+        var m=document.querySelector('#root main'); if(!m) return;
+        var s=m.querySelector(':scope > .wb-stub');
+        if(s&&s.getAttribute('data-k')!==k){s.remove();s=null;}
+        if(k&&!s){s=document.createElement('div');s.className='wb-stub';s.setAttribute('data-k',k);s.innerHTML=IC+'<h1 class="wb-stub-h font-als">'+STUBS[k].h+'</h1><p class="wb-stub-p font-gs">'+STUBS[k].p+'</p>';m.prepend(s);}
+      }
+      function init(){sync();new MutationObserver(sync).observe(document.getElementById('root')||document.body,{childList:true,subtree:true});}
+      window.addEventListener('hashchange',sync);
+      if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+    })();
+    </script>
     <meta name="description" content="This web application allows users to open design mockups, save various states, and create responsive layouts, enhancing workflow for designers." />
     <meta name="claude:search" content="Интерактивный концепт рекламного кабинета для продавцов Wildberries: финансы и бюджет, создание рекламных кампаний, ассистент и исследования. Кликабельный прототип с несколькими стилями интерфейса, похож на кабинет рекламы маркетплейса." />
     <style>html { scrollbar-gutter: stable; } html, body { height: 100%; margin: 0; } #root { height: 100%; }
@@ -731,10 +753,26 @@
     .wbd-pl{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;line-height:12px;font-weight:700;color:#fff}
     .wbd-pl span:first-child{box-sizing:border-box;width:100%;padding:6px 0;border-radius:8px;background:#4a4a57;text-align:center;font-size:11px;line-height:14px}
     .wbd-pl.on span:first-child{background:#9C45FD}
+    /* Подсказка дня: только выбранный день, крупно скидка */
+    .wbd-tip{width:260px}
+    .wbd-tt{margin:0 0 12px;font-size:14px;line-height:20px;font-weight:600;color:rgba(255,255,255,.72)}
+    .wbd-tl{margin:0;font-size:13px;line-height:18px;color:rgba(255,255,255,.72)}
+    .wbd-tv{margin:2px 0 8px;font-size:24px;line-height:30px;font-weight:700;color:#fff;white-space:nowrap}
+    .wbd-tc{margin:0;font-size:13px;line-height:18px;color:rgba(255,255,255,.72)}
     .wbd-btn{position:absolute;left:16px;right:16px;bottom:16px;height:36px;border:0;border-radius:10px;background:#1f1f22;color:#fff;font:inherit;font-size:14px;line-height:20px;cursor:pointer;white-space:nowrap;transition:background-color .18s ease}
     .wbd-btn b{font-weight:700}
     .wbd-btn:hover{background:#3a3a3f}
     .wbd-btn:focus-visible{outline:2px solid #9C45FD;outline-offset:2px}
+    /* Статистика: заглушка */
+    html.wb-stats-stub #root main > :not(.wb-stub){display:none!important}
+    .wb-stub{margin:16px 0;min-height:calc(100vh - 140px);box-sizing:border-box;padding:40px 24px;border-radius:24px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#1B1B1F}
+    .wb-stub-ic{width:64px;height:64px;border-radius:20px;background:#F0F0F2;display:grid;place-items:center;margin-bottom:12px}
+    .wb-stub-h{margin:0;font-size:28px;line-height:36px;font-weight:600;letter-spacing:-.4px}
+    .wb-stub-p{margin:0;font-size:15px;line-height:22px;color:#5E5E69;max-width:420px}
+    /* «Требует внимания»: hover карточек как у плиток «Обзора» */
+    main section[aria-labelledby="attention-title"] article{transition:background-color .15s ease}
+    main section[aria-labelledby="attention-title"] article:hover{background:#FAFAFC!important}
+    main section[aria-labelledby="attention-title"] article:active{background:#F5F5F8!important}
     /* Главная: виджеты по сетке в 8 колонок, отступ 8 px. Порядок: статистика; «Требует внимания» + СПП; стратегии роста; вклад каналов */
     @media (min-width:1024px){
       html.rs-home main{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr));column-gap:8px;row-gap:16px;align-content:start}
@@ -755,7 +793,7 @@
     }
     </style>
     <script>/* стиль по умолчанию — «1»; выбор пользователя в этой вкладке сохраняется */try{if(!sessionStorage.getItem("bg-version"))sessionStorage.setItem("bg-version","1")}catch(e){}</script>
-    <script type="module" crossorigin src="./assets/index-CB34_Bcc.js?v=20261212p1"></script>
+    <script type="module" crossorigin src="./assets/index-CB34_Bcc.js?v=20261212q1"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CTCJeeMU.css?v=20261212f">
     <script>
     // Метрики кампании зависят от её ID: у каждой кампании свои числа
@@ -897,6 +935,11 @@ new MutationObserver(add).observe(document.documentElement,{childList:true,subtr
 </script>
 <style>/* заглушка для экранов уже 1200px */
 #rs-narrow{display:none}
+/* Главная адаптивная: заглушку не показываем */
+@media (max-width:1199.98px){html.rs-home,html.rs-home body{overflow:visible!important}html.rs-home body{overflow-x:hidden!important}html.rs-home #rs-narrow{display:none!important}}
+/* Главная: адаптив */
+@media (min-width:1024px) and (max-width:1279.98px){html.rs-home section[aria-labelledby="buyer-day-title"]{flex-direction:column!important}html.rs-home section[aria-labelledby="buyer-day-title"] > div{align-self:stretch!important}}
+@media (max-width:767.98px){html.rs-home section[aria-labelledby="buyer-day-title"]{padding:16px!important;gap:20px!important}html.rs-home #buyer-day-title{font-size:24px!important;line-height:28px!important}html.rs-home #buyer-day-title .whitespace-nowrap{white-space:normal!important}html.rs-home main div:has(> .wb-learn) > .wb-learn{margin-left:0!important}}
 @media (max-width:1199.98px){
  html,body{overflow:hidden!important}
  #rs-narrow{display:flex;position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:2147483647;align-items:center;justify-content:center;padding:24px;background:#F6F6F8;font-family:Inter,system-ui,-apple-system,sans-serif;text-align:center}
